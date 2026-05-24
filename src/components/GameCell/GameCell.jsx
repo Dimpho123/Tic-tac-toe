@@ -12,7 +12,8 @@ import { checkForDraw } from '../../utils/GameUtils';
 import { SoundEffectsContext } from '../../context/SoundEffectsContext';
 
 
-function GameCell({ CellItem, index }) {
+function GameCell({ CellItem, index, isWinningCell }) {
+
     const { updateBoard, game, roundComplete } = useContext(GameContext);
     const { hoverSfx, clickSfx, winSfx, completedSfx } = useContext(SoundEffectsContext)
     const { handleModal } = useContext(ModalContext);
@@ -22,17 +23,18 @@ function GameCell({ CellItem, index }) {
     const cellClickHandler = () => {
     clickSfx();
   const updatedBoard = updateBoard(index);
-  const result = checkForWinner(updatedBoard)
-
+  const result = checkForWinner(updatedBoard);
+  console.log(result);
   // winner
   if(result) {
     roundComplete(result);
     if(result !== "draw") {
 winSfx();
-    } else {
-      completedSfx();
-    }
-    handleModal(<RoundOverModal />);
+    } 
+    setTimeout(() => {
+      handleModal(<RoundOverModal />);
+    }, 2000);
+    
 
     return;
   }
@@ -46,13 +48,13 @@ winSfx();
 };
     if(CellItem === "x") {
       return (
-        <CellStyle>
-      <IconX className="markedItem" />
+        <CellStyle isWinningCell={isWinningCell ?? false}>
+      <IconX className="markedItem"/>
       </CellStyle>
     );
     } else if (CellItem === "o") {
       return (
-     <CellStyle>
+     <CellStyle isWinningCell={isWinningCell ?? false}>
       <IconO className="markedItem"/>
       </CellStyle>
     );

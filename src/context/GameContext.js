@@ -2,7 +2,6 @@ import { createContext, useState } from 'react';
 import { genConfig } from 'react-nice-avatar';
 
 export const GameContext = createContext({});
-
 export const GameContextProvider = (props) => {
 
   const [game, setGame] = useState({
@@ -26,7 +25,8 @@ export const GameContextProvider = (props) => {
     },
 
     turn: "x",
-    roundWinner: ""
+    roundWinner: "",
+    winningCombo: []
   });
 
   const updateBoard = (index) => {
@@ -58,7 +58,9 @@ export const GameContextProvider = (props) => {
   setGame({
        ...game,
        board: [null, null, null, null, null, null, null, null, null],
-       turn: "x"
+       turn: "x",
+       winningCombo: [],
+       roundWinner: ""
   });
  };
 
@@ -85,6 +87,7 @@ const restartGame =() =>  {
 
     turn: "x",
     roundWinner: "",
+    winningCombo:[]
   });
 
 }
@@ -106,7 +109,7 @@ const restartGame =() =>  {
   }))
  }
 
- const updateScore = (winner) => {
+ const updateScore = (winner, result) => {
   //winner player1, player2, draw
 
 
@@ -121,7 +124,8 @@ const restartGame =() =>  {
         ...prevGame.player2,
         score: prevGame.player2.score + 0.5,
       },
-      roundWinner: ""
+      roundWinner: "",
+      winningCombo: [0,1,2,3,4,5,6,7,8]
     }));
 } else {
 setGame(prevGame => ({
@@ -130,7 +134,8 @@ setGame(prevGame => ({
         ...prevGame[winner],
         score: prevGame[winner].score + 1,
       },
-      roundWinner: prevGame[winner]
+      roundWinner: prevGame[winner],
+      winningCombo:result
     }));
 }
   
@@ -141,14 +146,14 @@ setGame(prevGame => ({
  //switchTurn();
   if(game.turn === game.player1.choice && result !== "draw") {
     //console.log("Player 1 wins");
-    updateScore("player1");
+    updateScore("player1", result);
     
   } else if( game.turn === game.player2.choice && result !== "draw" ) {
    // console.log("Player 2 wins")
-       updateScore("player2");
+       updateScore("player2", result);
   } else {
     console.log("DRAW");
-    updateScore("draw")
+    updateScore("draw", result)
   }
 
 switchTurn();

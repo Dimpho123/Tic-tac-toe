@@ -7,7 +7,8 @@ import Player from '../../components/Player/Player';
 
 
 function Game() {
-  const { game } = useContext(GameContext)
+  const { game } = useContext(GameContext);
+ // console.log(game);
   return (
     <Container>
       <Player 
@@ -15,7 +16,7 @@ function Game() {
       isPlayerActive={game.player1.choice === game.turn}/>
     <GameBoardStyle>
       {game.board.map((item, index) => (
-          <GameCell key={index} CellItem={item} index={index} />
+          <GameCell key={index} CellItem={item} index={index} isWinningCell={game.winningCombo.includes(index)}/>
         ))
       }
       </GameBoardStyle>
