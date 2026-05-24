@@ -15,7 +15,7 @@ import { SoundEffectsContext } from '../../context/SoundEffectsContext';
 function GameCell({ CellItem, index, isWinningCell }) {
 
     const { updateBoard, game, roundComplete } = useContext(GameContext);
-    const { hoverSfx, clickSfx, winSfx, completedSfx } = useContext(SoundEffectsContext)
+    const { hoverSfx, clickSfx, winSfx } = useContext(SoundEffectsContext)
     const { handleModal } = useContext(ModalContext);
 
 

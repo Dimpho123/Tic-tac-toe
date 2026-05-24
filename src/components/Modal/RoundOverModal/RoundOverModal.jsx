@@ -1,7 +1,6 @@
 import React, { useContext } from 'react'
 import { Title, Subtitle } from '../../../styles/General.styled'
 import { ModalHeader, ModalBody, ModalFooter } from '../Modal.styled';
-import ModalTemplate from '../ModalTemplate'
 import Button from '../../Buttons/Button';
 import { GameContext } from '../../../context/GameContext';
 import { ModalContext } from '../../../context/ModalContext';

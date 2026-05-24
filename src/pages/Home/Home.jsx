@@ -7,7 +7,7 @@ import { SoundEffectsContext } from '../../context/SoundEffectsContext'
 
 function Home() {
   const navigate  = useNavigate();
-  const { hoverSfx, clickSfx } = useContext(SoundEffectsContext);
+  const { hoverSfx } = useContext(SoundEffectsContext);
   return (
     <Container columnBased>
       
