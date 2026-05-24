@@ -5,6 +5,7 @@ import { randomizeIndex } from '../../utils/Music.Utils';
 import { PlayIcon, PauseIcon, NextIcon } from './MusicPlayer.styled';
 import { SoundEffectsContext } from '../../context/SoundEffectsContext';
 import { click } from '@testing-library/user-event/dist/click';
+ //import { Text } from '../../styles/General.styled';
 
 function MusicPlayer() {
 const {hoverSfx, clickSfx } = useContext(SoundEffectsContext);
@@ -29,15 +30,17 @@ setPlayPromise(promise);
 
   }, [isPlaying, currentSong]);
 
-  const shuffleHandler = async () => {
-    clickSfx();
-    setIsPlaying(false);
-    await playPromise.then(() => {
-        playerRef.current.pause();
-        })
-    setCurrentSong(randomizeIndex(playlist));
-    setIsPlaying(true);
-  };
+ const shuffleHandler = async () => {
+
+  clickSfx();
+
+  playerRef.current?.pause();
+
+  setCurrentSong(randomizeIndex(playlist));
+
+  setIsPlaying(true);
+
+};
 
   return (
 
